@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+  namespace 'com.gymdesk.app'
+  compileSdk 35
+  defaultConfig { applicationId 'com.gymdesk.app'; minSdk 26; targetSdk 34; versionCode 11; versionName '2.0' }
+  signingConfigs { debug { storeFile file('gym.keystore'); storePassword 'gymdesk123'; keyAlias 'gym'; keyPassword 'gymdesk123' } }
+}
