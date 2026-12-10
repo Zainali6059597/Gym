@@ -26,7 +26,7 @@ jobs:
           p = Path('app/src/main/assets/index.html')
           s = p.read_text()
           marker = 'main{padding-bottom:100px}'
-          css = marker + "\\n.brand{display:flex;align-items:center;gap:12px;min-height:76px;padding:6px 0 2px}.brand img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 3px 9px #0005)}.brand h1{font-size:2rem;line-height:1}.brand small{display:block;font:600 .72rem/1.2 Barlow,sans-serif;letter-spacing:.22em;color:var(--mute);margin-top:5px}"
+          css = marker + "\n.brand{display:flex;align-items:center;gap:12px;min-height:76px;padding:6px 0 2px}.brand img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 3px 9px #0005)}.brand h1{font-size:2rem;line-height:1}.brand small{display:block;font:600 .72rem/1.2 Barlow,sans-serif;letter-spacing:.22em;color:var(--mute);margin-top:5px}"
           old = '<button type="button" data-act="tab" data-id="Theme" aria-label="Theme" style="float:right">🎨</button><h1 id="title">Prof’s Gym</h1>'
           new = '<button type="button" data-act="tab" data-id="Theme" aria-label="Theme" style="float:right">🎨</button><header class="brand"><img src="brand.png" alt="Prof’s Gym logo"><div><h1 id="title">Prof’s Gym</h1><small>GYM MANAGEMENT</small></div></header>'
           if marker not in s or old not in s:
