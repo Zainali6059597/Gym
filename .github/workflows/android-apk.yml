@@ -15,6 +15,28 @@ jobs:
           cat source/chunk1.b64 source/chunk2.b64 source/chunk3.b64 source/chunk4.b64 source/chunk5.b64 > /tmp/source.b64
           base64 --decode /tmp/source.b64 > /tmp/source.tar.gz
           tar -xzf /tmp/source.tar.gz
+      - name: Apply Prof's Gym branding
+        run: |
+          mkdir -p app/src/main/assets app/src/main/res/mipmap-xxxhdpi
+          base64 --decode branding/ic_launcher.png.b64 > /tmp/profs-gym-logo.png
+          cp /tmp/profs-gym-logo.png app/src/main/assets/brand.png
+          cp /tmp/profs-gym-logo.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('app/src/main/assets/index.html')
+          s = p.read_text()
+          marker = 'main{padding-bottom:100px}'
+          css = marker + "\\n.brand{display:flex;align-items:center;gap:12px;min-height:76px;padding:6px 0 2px}.brand img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 3px 9px #0005)}.brand h1{font-size:2rem;line-height:1}.brand small{display:block;font:600 .72rem/1.2 Barlow,sans-serif;letter-spacing:.22em;color:var(--mute);margin-top:5px}"
+          old = '<button type="button" data-act="tab" data-id="Theme" aria-label="Theme" style="float:right">🎨</button><h1 id="title">Prof’s Gym</h1>'
+          new = '<button type="button" data-act="tab" data-id="Theme" aria-label="Theme" style="float:right">🎨</button><header class="brand"><img src="brand.png" alt="Prof’s Gym logo"><div><h1 id="title">Prof’s Gym</h1><small>GYM MANAGEMENT</small></div></header>'
+          if marker not in s or old not in s:
+              raise SystemExit('Expected app header markup was not found; refusing a partial branding patch.')
+          p.write_text(s.replace(marker, css, 1).replace(old, new, 1))
+          p = Path('app/src/main/AndroidManifest.xml')
+          s = p.read_text()
+          s = s.replace('<application android:label=', '<application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:label=', 1)
+          p.write_text(s)
+          PY
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
